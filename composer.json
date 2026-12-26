@@ -76,6 +76,13 @@
         "symfony/polyfill-php84": "*"
     },
     "scripts": {
+        "start-dev": [
+            "docker compose --env-file .env.local up --build -d",
+            "docker compose --env-file .env.local exec -T database sh -c 'until pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\"; do sleep 1; done'",
+            "symfony serve"
+        ],
+        "stop-dev": "docker compose down",
+        "open-pg": "open http://localhost:5050/login?next=/",
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
