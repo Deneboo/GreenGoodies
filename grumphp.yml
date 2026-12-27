@@ -12,6 +12,7 @@ grumphp:
             triggered_by: ['twig', 'js', 'ts', 'json', 'css', 'scss', 'md', 'html']
         phpstan:
             configuration: phpstan.dist.neon
+            # Level 6 (0-10): requires explicit types on properties, parameters, and return values (including array/generic PHPDocs)
             level: 6
             triggered_by: ['php']
             memory_limit: "-1"
@@ -20,20 +21,14 @@ grumphp:
             enforce_no_subject_trailing_period: true
             max_subject_width: 72
             type_scope_conventions:
-                - types:
-                      - feat
-                      - fix
-                      - refactor
-                      - chore
-                      - build
-                      - style
-                      - ci
-                      - test
-                      - docs
-                  scopes:
-                      - docker
-                      - config
-                      - db
-                      - cs
-                      - lint
-                      - deps
+                types:
+                    - feat
+                    - fix
+                    - refactor
+                    - chore
+                    - build
+                    - style
+                    - ci
+                    - test
+                    - docs
+                scopes: []
