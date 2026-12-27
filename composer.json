@@ -47,6 +47,8 @@
     "config": {
         "allow-plugins": {
             "php-http/discovery": true,
+            "phpro/grumphp-shim": true,
+            "phpstan/extension-installer": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
@@ -79,6 +81,7 @@
         "start-dev": [
             "docker compose --env-file .env.local up --build -d",
             "docker compose --env-file .env.local exec -T database sh -c 'until pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\"; do sleep 1; done'",
+            "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
         "stop-dev": "docker compose down",
@@ -105,6 +108,11 @@
         }
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpro/grumphp-shim": "^2.27",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-symfony": "^2.1",
         "phpunit/phpunit": "^13.5",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",

@@ -1,0 +1,10 @@
+{
+    "devDependencies": {
+        "@zackad/prettier-plugin-twig": "^0.18.1",
+        "lint-staged": "^16.4.0",
+        "prettier": "^3.10.3"
+    },
+    "lint-staged": {
+        "*.{twig,js,ts,json,css,scss,md,html}": "prettier --write"
+    }
+}
